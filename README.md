@@ -1,0 +1,51 @@
+
+# Лаборатори №11 — Mutation Testing (PIT)
+
+## Оюутны мэдээлэл
+- **Овог, нэр:** [Т. Оюунжаргал]
+- **Оюутны код:** [B232270149]
+- **Java:** 21.0.2
+- **Maven:** 3.9.9
+- **Git:** 2.47.1
+
+## Part A — Амьд мутантуудын ангилал
+
+### Эхний PIT хэмжилт
+
+- Generated mutations: 63
+- Killed mutations: 17
+- Survived mutations: 46
+- Mutation Coverage: 27%
+- Test Strength: 27%
+- Line Coverage: 100% (25/25)
+
+### Амьд мутантуудын ангиллын хүснэгт
+
+| Мөр | Мутаци (PIT-ийн тайлбар) | Тоо | Ангилал | Арга хэмжээ |
+|---:|---|---:|---|---|
+| 20 | Changed conditional boundary | 2 | Тест дутуу | Оролтын хязгаарын тест нэмэх |
+| 23 | Replaced return value with empty string; changed conditional boundary; removed conditional (true/false) | 4 | Тест дутуу | Яг утгын assertion болон заагийн тест нэмэх |
+| 24 | Removed conditional (true/false); changed conditional boundary; replaced return value with empty string | 4 | Тест дутуу | B1 assertion, B2 заагийн тест |
+| 25 | Removed conditional (true/false); replaced return value with empty string; changed conditional boundary | 4 | Тест дутуу | B1 assertion, B2 заагийн тест |
+| 26 | Removed conditional (true/false); replaced return value with empty string; changed conditional boundary | 4 | Тест дутуу | B1 assertion, B2 заагийн тест |
+| 27 | Replaced return value with empty string | 1 | Тест дутуу | Яг утгын assertion нэмэх |
+| 36 | Changed switch default to be first case | 1 | Тест дутуу | GPA-ийн бүх үсгэн дүнг шалгах |
+| 38 | Replaced double addition with subtraction | 1 | Тест дутуу | GPA-ийн яг тооцооллыг шалгах |
+| 40 | Replaced double addition with subtraction | 1 | Тест дутуу | GPA-ийн яг тооцооллыг шалгах |
+| 44 | Replaced double return with 0.0 | 1 | Тест дутуу | GPA-ийн яг утгыг шалгах |
+| 48 | Changed conditional boundary; removed conditional | 3 | Тест дутуу | GPA болон credits-ийн хязгаарын тест нэмэх |
+| 51 | Removed conditional (equality check) | 2 | Тест дутуу | hasViolation нөхцөлийг шалгах |
+| 52 | Replaced int return with 0; removed conditional; changed conditional boundary | 7 | Тест дутуу | Scholarship-ийн 3.8, 15 заагийг шалгах |
+| 53 | Replaced int return with 0; removed conditional; changed conditional boundary | 7 | Тест дутуу | Scholarship-ийн 3.4, 12 заагийг шалгах |
+| 54 | Replaced int return with 0; removed conditional; changed conditional boundary | 4 | Тест дутуу | Scholarship-ийн 3.0 заагийг шалгах |
+| **Нийт** | | **46** | **Тест дутуу** | |
+
+### Ангиллын үндэслэл
+
+- **Changed conditional boundary:** Нөхцөлийн заагийг өөрчилснөөр тухайн хязгаарын оролтын үр дүн өөрчлөгдөх боломжтой тул зааг утгын тест дутуу.
+- **Removed conditional:** Нөхцөлийг устгаснаар програмын шийдвэрлэх логик өөрчлөгдөх тул тухайн нөхцөлийг шалгах тест дутуу.
+- **Replaced return value:** Буцаах утгыг өөрчилснөөр функцийн бодит үр дүн өөрчлөгдөх тул яг утгын assertion дутуу.
+- **Changed switch default:** Switch-ийн default үйлдэл өөрчлөгдсөн тул GPA-ийн бүх үсгэн дүнгийн хувилбарыг шалгах тест дутуу.
+- **Replaced addition with subtraction:** Нэмэх үйлдлийг хасах үйлдлээр сольсноор GPA-ийн тооцоолол өөрчлөгдөх тул яг утгын тест дутуу.
+
+Эхний хэмжилтээр 63 мутантаас 46 нь амьд үлдсэн. Эдгээр мутантын өөрчлөлтүүд програмын бодит зан төлөвт нөлөөлөх боломжтой тул equivalent гэж ангилаагүй. Иймээс тестийн багцын assertion болон зааг утгын шалгалтыг сайжруулах шаардлагатай.
